@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Documentation - Yanki Automations</title>
+    <meta name="description" content="Complete API documentation and integration guides for Yanki Automations' industrial AI automation platform.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+        .docs-nav {
+            background: var(--bg-alt);
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+        .docs-nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .docs-nav a {
+            color: var(--body);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .docs-nav a:hover {
+            background: var(--bg);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">
+                    <a href="index.html" class="brand-link">Yanki Automations</a>
+                </div>
+                <nav class="nav" aria-label="Main navigation">
+                    <ul class="nav-list">
+                        <li><a href="index.html#products" class="nav-link">Products</a></li>
+                        <li><a href="index.html#solutions" class="nav-link">Solutions</a></li>
+                        <li><a href="index.html#customers" class="nav-link">Customers</a></li>
+                        <li><a href="index.html#industries" class="nav-link">Industries</a></li>
+                        <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+                        <li><a href="docs.html" class="nav-link">Docs</a></li>
+                        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                    <a href="mailto:demo@yanki.co.in" class="btn btn-primary">Request a Demo</a>
+                </nav>
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-controls="mobile-menu" aria-expanded="false">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+            <div class="mobile-menu" id="mobile-menu">
+                <ul class="mobile-nav-list">
+                    <li><a href="index.html#products" class="mobile-nav-link">Products</a></li>
+                    <li><a href="index.html#solutions" class="mobile-nav-link">Solutions</a></li>
+                    <li><a href="index.html#customers" class="mobile-nav-link">customers</a></li>
+                    <li><a href="index.html#industries" class="mobile-nav-link">Industries</a></li>
+                    <li><a href="index.html#pricing" class="mobile-nav-link">Pricing</a></li>
+                    <li><a href="docs.html" class="mobile-nav-link">Docs</a></li>
+                    <li><a href="index.html#contact" class="mobile-nav-link">Contact</a></li>
+                    <li><a href="mailto:demo@yanki.co.in" class="btn btn-primary mobile-cta">Request a Demo</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Developer Documentation</h1>
+                    <p class="hero-subtitle">Build powerful industrial automation applications with our comprehensive APIs and SDKs.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="content-grid">
+                    <div class="content-main">
+                        <nav class="docs-nav">
+                            <ul>
+                                <li><a href="#getting-started">Getting Started</a></li>
+                                <li><a href="#authentication">Authentication</a></li>
+                                <li><a href="#automation-api">Automation API</a></li>
+                                <li><a href="#iot-api">IoT & Plant API</a></li>
+                                <li><a href="#webhooks">Webhooks</a></li>
+                                <li><a href="#sdks">SDKs</a></li>
+                            </ul>
+                        </nav>
+
+                        <h2 id="getting-started">Getting Started</h2>
+                        <p>Welcome to the Yanki Automations API! Our RESTful API allows you to integrate industrial-grade AI automation into your enterprise systems and workflows.</p>
+
+                        <h3>Base URL</h3>
+                        <div class="code-block">https://api.yanki.co.in/v1</div>
+
+                        <h3>Quick Start</h3>
+                        <p>Get your automation platform running in minutes:</p>
+                        <ol class="feature-list">
+                            <li>Sign up for a Yanki Automations enterprise account</li>
+                            <li>Generate an API key from your enterprise dashboard</li>
+                            <li>Configure your first automation workflow</li>
+                            <li>Deploy and monitor your automation agents</li>
+                        </ol>
+
+                        <h2 id="authentication">Authentication</h2>
+                        <p>Yanki Automations uses enterprise-grade API keys for authentication. Include your API key in the Authorization header:</p>
+                        
+                        <div class="code-block">curl -H "Authorization: Bearer YOUR_API_KEY" \
+     -H "Content-Type: application/json" \
+     https://api.yanki.co.in/v1/automations</div>
+
+                        <h3>API Key Management</h3>
+                        <ul class="feature-list">
+                            <li><strong>Generate:</strong> Create new API keys in your enterprise dashboard</li>
+                            <li><strong>Rotate:</strong> Regularly rotate keys for enhanced security</li>
+                            <li><strong>Scope:</strong> Limit key permissions by automation suite and resource type</li>
+                            <li><strong>Monitor:</strong> Track API key usage, rate limits, and security events</li>
+                        </ul>
+
+                        <h2 id="automation-api">Automation API</h2>
+                        <p>Create and manage AI-powered automation workflows across your enterprise operations.</p>
+
+                        <h3>Create an Automation Workflow</h3>
+                        <div class="code-block">POST /v1/automations
+
+{
+  "name": "HR Onboarding Automation",
+  "description": "Automated employee onboarding process",
+  "suite": "enterprise_ops",
+  "type": "hr_workflow",
+  "config": {
+    "triggers": ["new_employee_added"],
+    "actions": [
+      "create_accounts",
+      "assign_equipment",
+      "schedule_training"
+    ],
+    "approvals_required": true,
+    "timeout_hours": 24
+  }
+}</div>
+
+                        <h3>List Automation Workflows</h3>
+                        <div class="code-block">GET /v1/automations
+
+Response:
+{
+  "automations": [
+    {
+      "id": "auto_123",
+      "name": "HR Onboarding Automation",
+      "status": "active",
+      "suite": "enterprise_ops",
+      "created_at": "2025-01-10T10:00:00Z",
+      "last_executed": "2025-01-11T09:15:00Z"
+    }
+  ]
+}</div>
+
+                        <h3>Execute Automation</h3>
+                        <div class="code-block">POST /v1/automations/auto_123/execute
+
+{
+  "input_data": {
+    "employee_id": "EMP001",
+    "department": "Engineering",
+    "start_date": "2025-01-15",
+    "manager_email": "manager@company.com"
+  },
+  "priority": "high",
+  "callback_url": "https://your-system.com/webhooks/automation-complete"
+}</div>
+
+                        <h2 id="iot-api">IoT & Plant API</h2>
+                        <p>Connect and manage industrial IoT devices, sensors, and plant equipment.</p>
+
+                        <h3>Register IoT Device</h3>
+                        <div class="code-block">POST /v1/iot/devices
+
+{
+  "device_id": "SENSOR_001",
+  "name": "Production Line Temperature Sensor",
+  "type": "temperature_sensor",
+  "location": {
+    "plant": "Manufacturing Plant A",
+    "line": "Production Line 1",
+    "coordinates": {"x": 100, "y": 200}
+  },
+  "config": {
+    "sampling_rate": 5,
+    "alert_thresholds": {
+      "min": 18,
+      "max": 85
+    }
+  }
+}</div>
+
+                        <h3>Stream Sensor Data</h3>
+                        <div class="code-block">POST /v1/iot/devices/SENSOR_001/data
+
+{
+  "timestamp": "2025-01-11T10:30:00Z",
+  "readings": {
+    "temperature": 72.5,
+    "humidity": 45.2,
+    "pressure": 1013.25
+  },
+  "quality": "good",
+  "device_status": "online"
+}</div>
+
+                        <h3>Get Predictive Maintenance Insights</h3>
+                        <div class="code-block">GET /v1/iot/devices/SENSOR_001/predictions
+
+Response:
+{
+  "device_id": "SENSOR_001",
+  "predictions": {
+    "failure_probability": 0.15,
+    "estimated_remaining_life": "45 days",
+    "recommended_actions": [
+      "Schedule calibration check",
+      "Monitor vibration levels"
+    ]
+  },
+  "confidence": 0.92
+}</div>
+
+                        <h2 id="webhooks">Webhooks</h2>
+                        <p>Receive real-time notifications about automation events and system status changes.</p>
+
+                        <h3>Webhook Events</h3>
+                        <ul class="feature-list">
+                            <li><strong>automation.completed:</strong> Automation workflow finished successfully</li>
+                            <li><strong>automation.failed:</strong> Automation workflow encountered an error</li>
+                            <li><strong>iot.alert:</strong> IoT device triggered an alert condition</li>
+                            <li><strong>system.maintenance:</strong> Scheduled maintenance or system updates</li>
+                            <li><strong>compliance.violation:</strong> Compliance rule violation detected</li>
+                        </ul>
+
+                        <h3>Webhook Payload</h3>
+                        <div class="code-block">{
+  "event": "automation.completed",
+  "timestamp": "2025-01-11T10:30:00Z",
+  "data": {
+    "automation_id": "auto_123",
+    "execution_id": "exec_456",
+    "status": "completed",
+    "duration_seconds": 1847,
+    "result": {
+      "employees_processed": 5,
+      "accounts_created": 5,
+      "equipment_assigned": 5
+    }
+  }
+}</div>
+
+                        <h2 id="sdks">SDKs and Libraries</h2>
+                        <p>Use our official SDKs to integrate Yanki Automations into your enterprise applications.</p>
+
+                        <div class="grid grid-2">
+                            <div class="card">
+                                <h4>Python SDK</h4>
+                                <div class="code-block">pip install yanki-automations
+
+from yanki_automations import YankiClient
+
+client = YankiClient(api_key="your_key")
+automation = client.automations.create(
+    name="Finance Automation",
+    suite="enterprise_ops",
+    type="finance_workflow"
+)</div>
+                            </div>
+                            <div class="card">
+                                <h4>Node.js SDK</h4>
+                                <div class="code-block">npm install @yanki/automations-sdk
+
+const { YankiClient } = require('@yanki/automations-sdk');
+
+const client = new YankiClient({
+  apiKey: 'your_key'
+});
+
+const automation = await client.automations.create({
+  name: 'Supply Chain Automation',
+  suite: 'industrial_iot'
+});</div>
+                            </div>
+                        </div>
+
+                        <h3>Available SDKs</h3>
+                        <ul class="feature-list">
+                            <li><strong>Python:</strong> Full-featured SDK with async support and industrial protocols</li>
+                            <li><strong>Node.js:</strong> TypeScript definitions and enterprise integrations</li>
+                            <li><strong>Java:</strong> Enterprise-ready with Spring Boot and Maven support</li>
+                            <li><strong>C#/.NET:</strong> Windows and Azure integration capabilities</li>
+                            <li><strong>Go:</strong> High-performance SDK for microservices and edge computing</li>
+                            <li><strong>REST API:</strong> Direct HTTP calls for any programming language</li>
+                        </ul>
+
+                        <h2>Enterprise Features</h2>
+                        
+                        <h3>Rate Limits</h3>
+                        <p>API rate limits by enterprise plan:</p>
+                        <ul class="feature-list">
+                            <li><strong>Starter:</strong> 5,000 requests/hour</li>
+                            <li><strong>Growth:</strong> 50,000 requests/hour</li>
+                            <li><strong>Enterprise Deployment:</strong> Custom limits and dedicated infrastructure</li>
+                        </ul>
+
+                        <h3>Data Residency & Compliance</h3>
+                        <ul class="feature-list">
+                            <li><strong>Regional Deployment:</strong> Choose data processing regions</li>
+                            <li><strong>Compliance:</strong> GDPR, HIPAA, SOC 2, ISO 27001 certified</li>
+                            <li><strong>Audit Logs:</strong> Comprehensive API usage and data access logs</li>
+                            <li><strong>Encryption:</strong> End-to-end encryption for all API communications</li>
+                        </ul>
+
+                        <h2>Error Handling</h2>
+                        <p>The API uses conventional HTTP response codes:</p>
+                        <ul class="feature-list">
+                            <li><strong>200:</strong> Success - Request completed successfully</li>
+                            <li><strong>400:</strong> Bad Request - Invalid parameters or request format</li>
+                            <li><strong>401:</strong> Unauthorized - Invalid or missing API key</li>
+                            <li><strong>403:</strong> Forbidden - Insufficient permissions for resource</li>
+                            <li><strong>429:</strong> Too Many Requests - Rate limit exceeded</li>
+                            <li><strong>500:</strong> Internal Server Error - System error occurred</li>
+                        </ul>
+
+                        <h2>Support & Resources</h2>
+                        <div class="grid grid-3">
+                            <div class="card">
+                                <h4>📚 API Reference</h4>
+                                <p>Complete API documentation with interactive examples</p>
+                                <a href="#" class="btn btn-outline">View Reference</a>
+                            </div>
+                            <div class="card">
+                                <h4>🛠️ Code Examples</h4>
+                                <p>Sample implementations and integration patterns</p>
+                                <a href="#" class="btn btn-outline">Browse Examples</a>
+                            </div>
+                            <div class="card">
+                                <h4>💬 Developer Community</h4>
+                                <p>Connect with other developers and get help</p>
+                                <a href="#" class="btn btn-outline">Join Community</a>
+                            </div>
+                        </div>
+
+                        <div class="cta-section">
+                            <h3>Need Technical Support?</h3>
+                            <p>Our developer support team is available to help with integration challenges and technical questions.</p>
+                            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                                <a href="mailto:developers@yanki.co.in" class="btn btn-primary">Contact Dev Support</a>
+                                <a href="mailto:sales@yanki.co.in" class="btn btn-outline">Schedule Integration Call</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; <span id="current-year"></span> Yanki Automations Pvt Ltd</p>
+                </div>
+                <div class="footer-right">
+                    <a href="security.html" class="footer-link">Security</a>
+                    <span class="footer-separator">•</span>
+                    <a href="privacy.html" class="footer-link">Privacy</a>
+                    <span class="footer-separator">•</span>
+                    <a href="terms.html" class="footer-link">Terms</a>
+                    <span class="footer-separator">•</span>
+                    <a href="careers.html" class="footer-link">Careers</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
